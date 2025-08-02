@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickDesk - Help Desk Solution</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Welcome/Intro View -->
+        <div id="welcome" class="view active">
+            <div class="welcome-container">
+                <div class="welcome-content">
+                    <div class="welcome-header">
+                        <div class="welcome-icon-container">
+                            <i class="fas fa-headset welcome-icon"></i>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h1 class="welcome-title">Welcome to QuickDesk</h1>
+                        <p class="welcome-subtitle">Streamlined Support Ticket Management</p>
+                        <div class="welcome-badge">
+                            <i class="fas fa-star"></i>
+                            <span>Trusted by 1000+ Companies</span>
+                        </div>
+                    </div>
+                    
+                    <div class="welcome-description">
+                        <p class="welcome-text">QuickDesk is a comprehensive help desk solution designed to streamline communication between users and support teams. Our system enables users to raise support tickets efficiently, while support staff can manage and resolve them without unnecessary complexity.</p>
+                        
+                        <div class="welcome-stats">
+                            <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                                <div class="stat-icon-wrapper">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <h3>24/7</h3>
+                                <p>Available Support</p>
+                            </div>
+                            <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                                <div class="stat-icon-wrapper">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h3>1000+</h3>
+                                <p>Happy Users</p>
+                            </div>
+                            <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                                <div class="stat-icon-wrapper">
+                                    <i class="fas fa-ticket-alt"></i>
+                                </div>
+                                <h3>5000+</h3>
+                                <p>Tickets Resolved</p>
+                            </div>
+                            <div class="stat-item" data-aos="fade-up" data-aos-delay="400">
+                                <div class="stat-icon-wrapper">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3>99%</h3>
+                                <p>Satisfaction Rate</p>
+                            </div>
+                        </div>
+                        
+                        <div class="welcome-features">
+                            <div class="feature-item" data-aos="fade-right" data-aos-delay="100">
+                                <div class="feature-icon">
+                                    <i class="fas fa-ticket-alt"></i>
+                                </div>
+                                <h3>Easy Ticket Creation</h3>
+                                <p>Users can quickly create and submit support tickets with detailed information</p>
+                            </div>
+                            <div class="feature-item" data-aos="fade-right" data-aos-delay="200">
+                                <div class="feature-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h3>Efficient Support Management</h3>
+                                <p>Support staff can efficiently manage, track, and resolve tickets</p>
+                            </div>
+                            <div class="feature-item" data-aos="fade-right" data-aos-delay="300">
+                                <div class="feature-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3>Real-time Tracking</h3>
+                                <p>Monitor ticket status and progress in real-time</p>
+                            </div>
+                            <div class="feature-item" data-aos="fade-right" data-aos-delay="400">
+                                <div class="feature-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h3>Secure & Reliable</h3>
+                                <p>Your data is protected with industry-standard security measures</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="welcome-actions">
+                        <button class="btn btn-primary btn-glow" onclick="showView('dashboard')">
+                            <i class="fas fa-arrow-right"></i> Get Started
+                        </button>
+                        <button class="btn btn-secondary" onclick="showLoginModal()">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                        <button class="btn btn-outline" onclick="showView('dashboard')">
+                            <i class="fas fa-tachometer-alt"></i> Skip to Dashboard
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navbar" id="mainNavbar" style="display: none;">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <i class="fas fa-headset"></i>
+                    <span>QuickDesk</span>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="#" class="nav-link active" data-view="dashboard">Dashboard</a>
+                    <a href="#" class="nav-link" data-view="tickets">My Tickets</a>
+                    <a href="#" class="nav-link" data-view="create-ticket">Create Ticket</a>
+                    <a href="#" class="nav-link" data-view="profile">Profile</a>
+                    <a href="#" class="nav-link admin-only" data-view="admin" style="display: none;">Admin</a>
+                    <a href="#" class="nav-link agent-only" data-view="agent-dashboard" style="display: none;">Agent Dashboard</a>
+                </div>
+                <div class="nav-user">
+                    <div class="user-info">
+                        <span id="userName">Guest</span>
+                        <span id="userRole" class="user-role">Guest</span>
+                    </div>
+                    <div class="user-actions">
+                        <button id="themeToggle" class="btn btn-secondary theme-toggle">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <button id="registerBtn" class="btn btn-secondary">Register</button>
+                        <button id="loginBtn" class="btn btn-primary">Login</button>
+                        <button id="logoutBtn" class="btn btn-secondary" style="display: none;">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard View -->
+        <div id="dashboard" class="view">
+            <div class="dashboard-header">
+                <h1>Welcome to QuickDesk</h1>
+                <p>Your support ticket management system</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalTickets">0</h3>
+                        <p>Total Tickets</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon open">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="openTickets">0</h3>
+                        <p>Open Tickets</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon progress">
+                        <i class="fas fa-spinner"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="inProgressTickets">0</h3>
+                        <p>In Progress</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon resolved">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="resolvedTickets">0</h3>
+                        <p>Resolved</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <button class="btn btn-primary" onclick="showView('create-ticket')">
+                    <i class="fas fa-plus"></i> Create New Ticket
+                </button>
+                <button class="btn btn-secondary" onclick="showView('profile')">
+                    <i class="fas fa-user"></i> My Profile
+                </button>
+                <button class="btn btn-secondary" onclick="showView('tickets')">
+                    <i class="fas fa-list"></i> View My Tickets
+                </button>
+            </div>
+
+            <div class="recent-tickets">
+                <h2>Recent Tickets</h2>
+                <div id="recentTicketsList" class="tickets-list">
+                    <!-- Recent tickets will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- My Tickets View -->
+        <div id="tickets" class="view">
+            <div class="view-header">
+                <h1>My Tickets</h1>
+                <div class="filters">
+                    <select id="statusFilter" class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="open">Open</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="technical">Technical</option>
+                        <option value="billing">Billing</option>
+                        <option value="general">General</option>
+                        <option value="bug">Bug Report</option>
+                    </select>
+                    <input type="text" id="searchTickets" class="search-input" placeholder="Search tickets...">
+                    <select id="sortTickets" class="filter-select">
+                        <option value="recent">Most Recent</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="status">By Status</option>
+                        <option value="category">By Category</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="ticketsList" class="tickets-list">
+                <!-- Tickets will be populated here -->
+            </div>
+        </div>
+
+        <!-- Create Ticket View -->
+        <div id="create-ticket" class="view">
+            <div class="view-header">
+                <h1>Create New Ticket</h1>
+            </div>
+            
+            <div class="ticket-form-container">
+                <form id="ticketForm" class="ticket-form">
+                    <div class="form-group">
+                        <label for="ticketSubject">Subject *</label>
+                        <input type="text" id="ticketSubject" required placeholder="Brief description of your issue">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ticketCategory">Category *</label>
+                        <select id="ticketCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="technical">Technical Support</option>
+                            <option value="billing">Billing & Payments</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="bug">Bug Report</option>
+                            <option value="feature">Feature Request</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ticketDescription">Description *</label>
+                        <textarea id="ticketDescription" rows="6" required placeholder="Please provide detailed information about your issue..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ticketPriority">Priority</label>
+                        <select id="ticketPriority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ticketAttachment">Attachment (optional)</label>
+                        <input type="file" id="ticketAttachment" accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png">
+                        <small>Max file size: 5MB. Supported formats: PDF, DOC, DOCX, TXT, JPG, PNG</small>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="showView('dashboard')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Ticket</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Ticket Detail View -->
+        <div id="ticket-detail" class="view">
+            <div class="view-header">
+                <button class="btn btn-secondary back-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <h1 id="ticketDetailTitle">Ticket Details</h1>
+            </div>
+            
+            <div class="ticket-detail-container">
+                <div class="ticket-info">
+                    <div class="ticket-header">
+                        <div class="ticket-meta">
+                            <span id="ticketId" class="ticket-id">#TKT-001</span>
+                            <span id="ticketStatus" class="status-badge open">Open</span>
+                            <span id="ticketPriority" class="priority-badge medium">Medium</span>
+                        </div>
+                        <div class="ticket-actions">
+                            <button class="btn btn-sm btn-primary" onclick="replyToTicket()">
+                                <i class="fas fa-reply"></i> Reply
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="shareTicket()">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="ticket-content">
+                        <h2 id="ticketSubject">Ticket Subject</h2>
+                        <p id="ticketDescription">Ticket description...</p>
+                        <div id="ticketAttachment" class="attachment-info" style="display: none;">
+                            <i class="fas fa-paperclip"></i>
+                            <span>Attachment: <a href="#" id="attachmentLink">filename.pdf</a></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ticket-timeline">
+                    <h3>Conversation Timeline</h3>
+                    <div id="ticketTimeline" class="timeline">
+                        <!-- Timeline items will be populated here -->
+                    </div>
+                    
+                    <div class="reply-section">
+                        <h4>Add Reply</h4>
+                        <form id="replyForm" class="reply-form">
+                            <textarea id="replyMessage" rows="4" placeholder="Type your reply..."></textarea>
+                            <div class="reply-actions">
+                                <button type="submit" class="btn btn-primary">Send Reply</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agent Dashboard View -->
+        <div id="agent-dashboard" class="view">
+            <div class="view-header">
+                <h1>Agent Dashboard</h1>
+            </div>
+            
+            <div class="agent-stats">
+                <div class="stat-card">
+                    <h3 id="assignedTickets">0</h3>
+                    <p>Assigned to Me</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="unassignedTickets">0</h3>
+                    <p>Unassigned</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="resolvedToday">0</h3>
+                    <p>Resolved Today</p>
+                </div>
+            </div>
+            
+            <div class="ticket-queues">
+                <div class="queue-section">
+                    <h2>My Tickets</h2>
+                    <div id="myTicketsList" class="tickets-list">
+                        <!-- Agent's assigned tickets -->
+                    </div>
+                </div>
+                
+                <div class="queue-section">
+                    <h2>All Tickets</h2>
+                    <div class="filters">
+                        <select id="agentStatusFilter" class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="open">Open</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="resolved">Resolved</option>
+                        </select>
+                        <input type="text" id="agentSearchTickets" class="search-input" placeholder="Search tickets...">
+                    </div>
+                    <div id="allTicketsList" class="tickets-list">
+                        <!-- All tickets -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin View -->
+        <div id="admin" class="view">
+            <div class="view-header">
+                <h1>Admin Panel</h1>
+            </div>
+            
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="users">User Management</button>
+                <button class="tab-btn" data-tab="categories">Category Management</button>
+                <button class="tab-btn" data-tab="analytics">Analytics</button>
+            </div>
+            
+            <div class="tab-content">
+                <div id="users" class="tab-pane active">
+                    <h2>User Management</h2>
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" onclick="showAddUserModal()">
+                            <i class="fas fa-plus"></i> Add User
+                        </button>
+                    </div>
+                    <div id="usersList" class="admin-list">
+                        <!-- Users list -->
+                    </div>
+                </div>
+                
+                <div id="categories" class="tab-pane">
+                    <h2>Category Management</h2>
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" onclick="showAddCategoryModal()">
+                            <i class="fas fa-plus"></i> Add Category
+                        </button>
+                    </div>
+                    <div id="categoriesList" class="admin-list">
+                        <!-- Categories list -->
+                    </div>
+                </div>
+                
+                <div id="analytics" class="tab-pane">
+                    <h2>Analytics</h2>
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h3>Ticket Volume</h3>
+                            <canvas id="ticketVolumeChart"></canvas>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Response Time</h3>
+                            <canvas id="responseTimeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile View -->
+        <div id="profile" class="view">
+            <div class="view-header">
+                <h1>My Profile</h1>
+            </div>
+            
+            <div class="profile-container">
+                <div class="profile-info">
+                    <div class="profile-avatar-container">
+                        <div class="profile-avatar" id="profileAvatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="avatar-upload">
+                            <label for="avatarUpload" class="upload-btn">
+                                <i class="fas fa-camera"></i>
+                            </label>
+                            <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                    <div class="profile-details">
+                        <h2 id="profileName">Guest User</h2>
+                        <p id="profileEmail">guest@example.com</p>
+                        <span id="profileRole" class="profile-role">Guest</span>
+                        <div class="profile-joined">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Joined: <span id="profileJoined">Recently</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="stat-icon-wrapper">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <h3 id="profileTickets">0</h3>
+                        <p>Total Tickets</p>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="stat-icon-wrapper resolved">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3 id="profileResolved">0</h3>
+                        <p>Resolved</p>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="stat-icon-wrapper open">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 id="profileOpen">0</h3>
+                        <p>Open</p>
+                    </div>
+                </div>
+                
+                <div class="profile-actions">
+                    <button class="btn btn-primary" onclick="editProfile()">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                    <button class="btn btn-secondary" onclick="showChangePasswordModal()">
+                        <i class="fas fa-key"></i> Change Password
+                    </button>
+                    <button class="btn btn-outline" onclick="showView('dashboard')">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login to QuickDesk</h2>
+                <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginRole">Role</label>
+                        <select id="loginRole" required>
+                            <option value="user">End User</option>
+                            <option value="agent">Support Agent</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <div class="form-footer">
+                        <p>Don't have an account? <a href="#" onclick="showRegisterModal()">Register here</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Register for QuickDesk</h2>
+                <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm" class="register-form">
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Confirm Password</label>
+                        <input type="password" id="registerConfirmPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerRole">Role</label>
+                        <select id="registerRole" required>
+                            <option value="user">End User</option>
+                            <option value="agent">Support Agent</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="registerTerms" required>
+                            <span class="checkmark"></span>
+                            I agree to the <a href="#" onclick="showTerms()">Terms of Service</a> and <a href="#" onclick="showPrivacy()">Privacy Policy</a>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                    <div class="form-footer">
+                        <p>Already have an account? <a href="#" onclick="showLoginModal()">Login here</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Change Password</h2>
+                <span class="close" onclick="closeModal('changePasswordModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="changePasswordForm" class="password-form">
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password" id="currentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" required>
+                        <small>Password must be at least 8 characters long</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmNewPassword">Confirm New Password</label>
+                        <input type="password" id="confirmNewPassword" required>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <span class="strength-text" id="strengthText">Password strength</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Change Password</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+                <span class="close" onclick="closeModal('editProfileModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editProfileForm" class="profile-form">
+                    <div class="profile-avatar-edit">
+                        <div class="profile-avatar" id="editProfileAvatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="avatar-upload">
+                            <label for="editAvatarUpload" class="upload-btn">
+                                <i class="fas fa-camera"></i>
+                            </label>
+                            <input type="file" id="editAvatarUpload" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProfileName">Full Name</label>
+                        <input type="text" id="editProfileName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProfileEmail">Email</label>
+                        <input type="email" id="editProfileEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProfilePhone">Phone Number (Optional)</label>
+                        <input type="tel" id="editProfilePhone">
+                    </div>
+                    <div class="form-group">
+                        <label for="editProfileBio">Bio (Optional)</label>
+                        <textarea id="editProfileBio" rows="3" placeholder="Tell us about yourself..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="notification" class="notification" style="display: none;">
+        <span id="notificationMessage"></span>
+        <button class="notification-close" onclick="hideNotification()">&times;</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
